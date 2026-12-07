@@ -133,7 +133,7 @@ object Fx {
         return o.toString()
     }
 
-    /** {on:true, gains:[mB...], bass:0..1000, boost:0..1000} */
+    // الإعدادات من الواجهة: on, gains (ميلي ديسيبل لكل نطاق), bass 0..1000, boost 0..1000
     @Synchronized fun set(json: String) {
         runCatching {
             val j = JSONObject(json)

@@ -364,6 +364,13 @@ class MainActivity : AppCompatActivity() {
 
     /** دوال تستدعيها صفحة HTML عبر window.Android */
     inner class Bridge {
+        /** المعادل الصوتي */
+        @JavascriptInterface
+        fun eqInfo(): String = Fx.info()
+
+        @JavascriptInterface
+        fun eqSet(json: String) = Fx.set(json)
+
         @JavascriptInterface
         fun play(url: String, title: String, subtitle: String) = runOnUiThread {
             val c = controller ?: return@runOnUiThread

@@ -448,6 +448,35 @@ body.night .abc{border-color:rgba(var(--nr),.4)}
 .orbrow .orb .c{width:50px;height:50px}
 .orbrow .orb i{position:static;transform:none}
 .hijri .ramc{display:table;margin:4px auto 0}
+
+/* ===== المعادل الصوتي ===== */
+.eqp{color:var(--gold2);border-color:rgba(217,180,108,.35);background:rgba(217,180,108,.08)}
+.eqp.act{color:#1a1408;background:linear-gradient(145deg,var(--gold2),var(--gold));border-color:transparent}
+.eqhd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px 6px}
+.eqhd span{color:var(--sub);font-size:13px}
+.eqbody{padding:4px 14px 18px;overflow-y:auto}
+.eqpres{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.eqpres::-webkit-scrollbar{display:none}
+.eqbox{position:relative;border-radius:20px;background:radial-gradient(circle at 50% 0%,rgba(217,180,108,.10),transparent 70%),rgba(255,255,255,.03);border:1px solid var(--stroke);padding:12px 6px 8px;transition:.3s}
+.eqbox.off{opacity:.45;filter:grayscale(.6)}
+.eqcurve{position:absolute;left:6px;top:12px;width:calc(100% - 12px);height:170px;pointer-events:none}
+.eqcols{display:flex;justify-content:space-around;position:relative}
+.eqcol{display:flex;flex-direction:column;align-items:center;gap:6px;width:52px}
+.eqval{font-size:11px;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums;min-height:14px;direction:ltr}
+.eqtrack{position:relative;width:34px;height:150px;touch-action:none;cursor:pointer}
+.eqtrack:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:4px;background:rgba(255,255,255,.08)}
+.eqtrack:after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(255,255,255,.12)}
+.eqfill{position:absolute;left:50%;width:4px;margin-left:-2px;border-radius:4px;background:linear-gradient(var(--gold2),var(--gold))}
+.eqknob{position:absolute;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7e0,var(--gold2) 45%,var(--gold));box-shadow:0 0 0 3px rgba(217,180,108,.18),0 4px 10px rgba(0,0,0,.5)}
+.eqf{font-size:11px;color:var(--sub);direction:ltr}
+.eqrow{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--stroke)}
+.eqrow b{flex:none;width:92px;font-size:13px;color:var(--ink)}
+.eqrow input{flex:1;min-width:0}
+.eqrow i{flex:none;width:44px;text-align:left;font-style:normal;font-size:12px;color:var(--gold2);font-variant-numeric:tabular-nums;direction:ltr}
+.eqnote{font-size:11.5px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.7}
+body.night .eqknob{background:radial-gradient(circle at 40% 35%,#fff,var(--gold2) 50%,var(--gold));box-shadow:0 0 12px rgba(var(--nr),.8)}
+body.night .eqfill{box-shadow:0 0 8px rgba(var(--nr),.8)}
+body.night .eqbox{border-color:rgba(var(--nr),.4)}
 </style>
 </head>
 <body>
@@ -501,7 +530,7 @@ body.night .abc{border-color:rgba(var(--nr),.4)}
      <button class="play" id="power" title="تشغيل / إيقاف"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ps" viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
      <button class="cb" id="nextB" title="التالية"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM9.5 12L19 5v14z"/></svg></button>
     </div>
-    <div class="volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><input type="range" id="vol" min="0" max="100" value="80"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/></svg><button class="fmp" id="fmBtn" title="راديو FM المحلي"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l9-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg><b>FM</b></button></div>
+    <div class="volume"><button class="fmp eqp" id="eqBtn" title="المعادل الصوتي" style="display:none"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><b>المعادل</b></button><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><input type="range" id="vol" min="0" max="100" value="80"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/></svg><button class="fmp" id="fmBtn" title="راديو FM المحلي"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l9-5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5h4M6.5 15.5h4"/></svg><b>FM</b></button></div>
    </div>
   </section>
   <section class="page hidden" id="pList">
@@ -580,6 +609,16 @@ body.night .abc{border-color:rgba(var(--nr),.4)}
  <div class="phd"><h3>🌙 إمساكية رمضان</h3><button data-close>✕</button></div>
  <div class="prh" id="imHijri"></div>
  <div class="pscroll" id="imBody"></div></div></div>
+<div class="panel" id="eqPanel"><div class="pbox">
+ <div class="phd"><h3>🎚 المعادل الصوتي</h3><button data-close>✕</button></div>
+ <div class="eqhd"><span id="eqState">متوقف</span><label class="sw"><input type="checkbox" id="eqOn"><span></span></label></div>
+ <div class="eqbody">
+  <div class="eqpres" id="eqPres"></div>
+  <div class="eqbox" id="eqBox"><svg class="eqcurve" id="eqCurve" preserveAspectRatio="none"></svg><div class="eqcols" id="eqCols"></div></div>
+  <div class="eqrow"><b>الجهير</b><input type="range" id="eqBass" min="0" max="1000" step="50"><i id="eqBassV"></i></div>
+  <div class="eqrow"><b>تقوية الصوت</b><input type="range" id="eqBoost" min="0" max="1000" step="50"><i id="eqBoostV"></i></div>
+  <div class="eqnote">يعمل على الإذاعات التي تُشغَّل بمشغّل التطبيق الأساسي، ويحفظ اختيارك تلقائياً</div>
+ </div></div></div>
 <div class="panel" id="stPanel"><div class="pbox">
  <div class="phd"><h3>📊 الإحصاءات الآن</h3><button data-close>✕</button></div>
  <div id="stBody"></div></div></div>
@@ -1169,6 +1208,77 @@ $('acctCopy').onclick = () => {
   const fb = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch(e){ toast('انسخ الرقم يدوياً'); } a.remove(); };
   try { navigator.clipboard.writeText(t).then(ok, fb); } catch(e){ fb(); }
 };
+
+
+/* ---------- المعادل الصوتي (يحتاج الإصدار 1.8 أو أحدث) ---------- */
+(function equalizer(){
+  if (!(window.Android && Android.eqInfo && Android.eqSet)) return;
+  let info; try { info = JSON.parse(Android.eqInfo()); } catch(e){ return; }
+  const F = info.bands || [60, 230, 910, 3600, 14000], MIN = info.min || -1500, MAX = info.max || 1500;
+  // الأوضاع الجاهزة: نقاط (تردد، ديسيبل) تُحوَّل لنطاقات الهاتف أياً كان عددها
+  const PRE = [
+    ['عادي', [[60, 0], [16000, 0]], 0, 0],
+    ['تلاوة', [[60, -1], [250, 1], [1000, 3], [3500, 4], [14000, 2]], 0, 0],
+    ['دروس', [[60, -4], [250, -1], [1000, 4], [3500, 5], [14000, 0]], 0, 200],
+    ['جهير', [[60, 6], [250, 4], [1000, 0], [3500, 1], [14000, 2]], 500, 0],
+    ['دافئ', [[60, 3], [250, 3], [1000, 1], [3500, -1], [14000, -2]], 200, 0],
+    ['وضوح', [[60, -2], [250, 0], [1000, 2], [3500, 5], [14000, 5]], 0, 0],
+    ['صوت عالٍ', [[60, 2], [250, 1], [1000, 2], [3500, 3], [14000, 2]], 200, 700]
+  ];
+  const interp = (pts, f) => { const x = Math.log(f);
+    if (f <= pts[0][0]) return pts[0][1]; if (f >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+    for (let i = 1; i < pts.length; i++) if (f <= pts[i][0]) { const a = Math.log(pts[i - 1][0]), b = Math.log(pts[i][0]), t = (x - a) / (b - a); return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t; }
+    return 0; };
+  let S = { on: false, gains: F.map(() => 0), bass: 0, boost: 0, preset: 0 };
+  try { const s = JSON.parse(store.get('eq') || 'null'); if (s && s.gains && s.gains.length === F.length) S = Object.assign(S, s); } catch(e){}
+  const send = () => { try { Android.eqSet(JSON.stringify({ on: S.on, gains: S.gains.map(Math.round), bass: S.bass, boost: S.boost })); } catch(e){} store.set('eq', JSON.stringify(S)); };
+  const fl = f => f >= 1000 ? (f / 1000).toFixed(f % 1000 ? 1 : 0).replace('.0', '') + 'k' : String(f);
+  const dB = mb => (mb > 0 ? '+' : '') + (mb / 100).toFixed(mb % 100 ? 1 : 0) + ' dB';
+  $('eqBtn').style.display = '';
+  $('eqPres').innerHTML = PRE.map((p, i) => '<button class="chip" data-i="' + i + '">' + p[0] + '</button>').join('') + '<button class="chip" data-i="-1">مخصص</button>';
+  $('eqCols').innerHTML = F.map((f, i) => '<div class="eqcol"><div class="eqval" id="eqv' + i + '"></div><div class="eqtrack" data-i="' + i + '"><div class="eqfill"></div><div class="eqknob"></div></div><div class="eqf">' + fl(f) + ' Hz</div></div>').join('');
+  function draw(){
+    $('eqOn').checked = S.on; $('eqState').textContent = S.on ? 'يعمل' : 'متوقف';
+    $('eqBox').classList.toggle('off', !S.on); $('eqBtn').classList.toggle('act', S.on);
+    document.querySelectorAll('#eqPres .chip').forEach(c => c.classList.toggle('on', +c.dataset.i === S.preset));
+    const pts = [];
+    document.querySelectorAll('.eqtrack').forEach(t => { const i = +t.dataset.i, v = S.gains[i], p = (MAX - v) / (MAX - MIN);
+      t.querySelector('.eqknob').style.top = (p * 100) + '%';
+      const fill = t.querySelector('.eqfill'); fill.style.top = (Math.min(p, .5) * 100) + '%'; fill.style.height = (Math.abs(p - .5) * 100) + '%';
+      $('eqv' + i).textContent = dB(Math.round(v / 50) * 50);
+      const r = t.getBoundingClientRect(), b = $('eqBox').getBoundingClientRect(); pts.push([r.left + r.width / 2 - b.left - 6, r.top + p * r.height - b.top - 12]); });
+    const svg = $('eqCurve'), w = svg.clientWidth || 300, hgt = svg.clientHeight || 170;
+    pts.sort((u, v) => u[0] - v[0]);
+    if (pts.length && pts[0][0] > 0) {
+      let d = 'M0,' + pts[0][1].toFixed(1) + ' L' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+      for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2; d += ' C' + mx.toFixed(1) + ',' + y0.toFixed(1) + ' ' + mx.toFixed(1) + ',' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1.toFixed(1); }
+      const last = pts[pts.length - 1]; d += ' L' + w + ',' + last[1].toFixed(1);
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + hgt);
+      svg.innerHTML = '<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b46c" stop-opacity=".35"/><stop offset="1" stop-color="#d9b46c" stop-opacity="0"/></linearGradient></defs>' +
+        '<path d="' + d + ' L' + w + ',' + hgt + ' L0,' + hgt + 'Z" fill="url(#eqg)"/><path d="' + d + '" fill="none" stroke="#f3dca6" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #d9b46c)"/>';
+    }
+    $('eqBass').style.setProperty('--v', (S.bass / 10) + '%'); $('eqBoost').style.setProperty('--v', (S.boost / 10) + '%');
+    $('eqBass').value = S.bass; $('eqBassV').textContent = Math.round(S.bass / 10) + '%';
+    $('eqBoost').value = S.boost; $('eqBoostV').textContent = '+' + (S.boost / 100).toFixed(1).replace('.0', '') + ' dB';
+  }
+  function preset(i){ const p = PRE[i]; S.preset = i; S.gains = F.map(f => Math.max(MIN, Math.min(MAX, interp(p[1], f) * 100))); S.bass = p[2]; S.boost = p[3]; if (!S.on) S.on = true; draw(); send(); }
+  $('eqPres').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; const i = +c.dataset.i; if (i >= 0) preset(i); };
+  $('eqOn').onchange = () => { S.on = $('eqOn').checked; draw(); send(); };
+  $('eqBass').oninput = () => { S.bass = +$('eqBass').value; S.preset = -1; if (!S.on) S.on = true; draw(); send(); };
+  $('eqBoost').oninput = () => { S.boost = +$('eqBoost').value; S.preset = -1; if (!S.on) S.on = true; draw(); send(); };
+  document.querySelectorAll('.eqtrack').forEach(t => {
+    const i = +t.dataset.i;
+    const move = e => { const r = t.getBoundingClientRect(); let p = (e.clientY - r.top) / r.height; p = Math.max(0, Math.min(1, p));
+      let v = MAX - p * (MAX - MIN); if (Math.abs(v) < 60) v = 0; S.gains[i] = Math.round(v / 50) * 50; S.preset = -1; if (!S.on) S.on = true; draw(); send(); };
+    t.addEventListener('pointerdown', e => { t.setPointerCapture(e.pointerId); move(e); try { navigator.vibrate && navigator.vibrate(8); } catch(_){} });
+    t.addEventListener('pointermove', e => { if (t.hasPointerCapture(e.pointerId)) move(e); });
+    t.addEventListener('dblclick', () => { S.gains[i] = 0; S.preset = -1; draw(); send(); });
+  });
+  $('eqBtn').onclick = () => { panel('eqPanel', true); requestAnimationFrame(draw); };
+  window.addEventListener('resize', () => { if ($('eqPanel').classList.contains('show')) draw(); });
+  send(); draw();
+  au.addEventListener('playing', () => setTimeout(send, 300)); // إعادة التطبيق بعد بدء كل بث
+})();
 
 /* ---------- نافذة مخفية: 5 نقرات على وسط القرص تعرض المتصلين والمستمعين ---------- */
 (function secretStats(){
